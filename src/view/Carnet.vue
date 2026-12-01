@@ -9,9 +9,10 @@
 </template>
 
 <script>
-    import BaladeCarnetBox from '../components/BaladeCarnetBox'
-    import LieuCarnetBox from '../components/LieuCarnetBox'
-    import { mapGetters, mapActions } from 'vuex'
+    import BaladeCarnetBox from '../components/BaladeCarnetBox.vue'
+    import LieuCarnetBox from '../components/LieuCarnetBox.vue'
+    import { mapState, mapActions } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
         components: {
@@ -31,7 +32,7 @@
         mounted:function(){
         },
         methods: {
-            ... mapActions([
+            ...mapActions(useStore, [
                 'setActiveLocation',
                 'setActivePage',
                 'setActiveWalk',
@@ -40,7 +41,7 @@
         
         },
         computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getLocalStoreLocation',
                 'getLocalStoreWalk'
             ])

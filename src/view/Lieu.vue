@@ -15,9 +15,11 @@
 </template>
 
 <script>
-    import PlaceFooter from '../components/PlaceFooter'
+    import PlaceFooter from '../components/PlaceFooter.vue'
     import { db } from '../config/db'
-    import { mapGetters } from 'vuex'
+    import { ref, query as dbQuery, orderByKey, get } from 'firebase/database'
+    import { mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
 
     export default {
@@ -42,7 +44,7 @@
             this.readLocation()
         },
          computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getActiveLocation',
             ]),
         },
@@ -57,8 +59,8 @@
             },
             readLocation(){
                 let self=this
-                var query =  db.ref('app/locations/').orderByKey();
-                query.once("value")
+                var query =  dbQuery(ref(db, 'app/locations/'), orderByKey());
+                get(query)
                 .then(function(snapshot) {
                     snapshot.forEach(function(childSnapshot) {
                         if(childSnapshot.key==self.lieu){

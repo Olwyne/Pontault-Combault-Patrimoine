@@ -16,7 +16,8 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from 'vuex'
+import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
         
@@ -28,7 +29,7 @@ import { mapActions, mapGetters } from 'vuex'
                 }
             },
          methods: {
-            ... mapActions([
+            ...mapActions(useStore, [
                 'addWalkToStore',
                 'setPreviousPage',
                 'setActivePage',
@@ -63,7 +64,7 @@ import { mapActions, mapGetters } from 'vuex'
             this.readStoreWalk()
         },
         computed: {
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getLocalStoreWalk',
                 'getActiveWalk',
                 'getPreviousWalk'

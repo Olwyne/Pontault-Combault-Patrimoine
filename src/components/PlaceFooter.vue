@@ -16,7 +16,8 @@
 </template>
 
 <script>
-    import { mapActions, mapGetters } from 'vuex'
+    import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
 
@@ -28,7 +29,7 @@
                 }
             },
         methods: {
-            ...mapActions([
+            ...mapActions(useStore, [
                 'addLocationToStore',
                 'setActivePage',
                 'setActiveLocation',
@@ -62,7 +63,7 @@
             this.readStoreLocation()
         },
         computed: {
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getLocalStoreLocation',
                 'getActiveLocation',
                 'getPreviousPage',

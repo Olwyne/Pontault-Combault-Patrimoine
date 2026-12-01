@@ -4,7 +4,7 @@
         <img class="homeImage" src="../img/home-image.jpg" />
         <div class="homeBody">
             <div class="d-flex">
-                <img class="float-left logoAsso" src="../img/logo-asso.svg" />
+                <img class="float-start logoAsso" src="../img/logo-asso.svg" />
                 <div class="caseLine">Partez à la découverte du patrimoine historique et naturel de Pontault-Combault !</div>
             </div>
             <div class="homeText">

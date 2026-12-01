@@ -95,11 +95,13 @@
 
 <script>
   import { db } from '../config/db'
+  import { ref, query as dbQuery, orderByKey, get } from 'firebase/database'
   import { categoryMarker, meIcon, pocoIcon } from '../config/markers'
-  import {LMap, LTileLayer, LMarker, LPolyline, LControl} from 'vue2-leaflet'
-  import MarkerPopup from "./MarkerPopup";
+  import {LMap, LTileLayer, LMarker, LPolyline, LControl} from '@vue-leaflet/vue-leaflet'
+  import MarkerPopup from "./MarkerPopup.vue";
   import { latLng } from "leaflet";
-  import {mapActions, mapGetters} from 'vuex'
+  import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
 
   export default {
@@ -137,7 +139,7 @@
       MarkerPopup
     },
     methods: {
-       ... mapActions([
+       ...mapActions(useStore, [
               'setActivePage',
               'setActiveTitle',
       				'setActiveLocation',
@@ -196,8 +198,8 @@
   				let rad_dist = Math.atan(-t5/Math.sqrt(-t5 * t5 +1)) + 2 * Math.atan(1);
   				if(((rad_dist * 3437.74677 * 1.1508) * 1.6093470878864446 * 1000)<30){
   					let questions= [];
-  					var query =  db.ref('app/questions/').orderByKey();
-  					query.once("value")
+  					var query =  dbQuery(ref(db, 'app/questions/'), orderByKey());
+  					get(query)
   					.then(function(snapshot) {
   						snapshot.forEach(function(childSnapshot) {
   							
@@ -208,7 +210,6 @@
   						});
   						if(questions.length>0){
   							self.setQuestionLocation(item.name)
-  							self.$root.$emit('QuizNotification')
   						}
   					});  					
   				}       
@@ -232,14 +233,14 @@
           if (this.getGameState){
             let self=this
             var locQ;
-            var query =  db.ref('app/questions/').orderByKey();
-            query.once("value")
+            var query =  dbQuery(ref(db, 'app/questions/'), orderByKey());
+            get(query)
             .then(function(snapshot) {
               snapshot.forEach(function(childSnapshot) {
                 var name = (childSnapshot.val());
                 locQ = name.location;
-                var query2 =  db.ref('app/locations/').orderByKey();
-                query2.once("value")
+                var query2 =  dbQuery(ref(db, 'app/locations/'), orderByKey());
+                get(query2)
                 .then(function(snapshot) {
                   snapshot.forEach(function(childSnapshot) {
                     var name2 = (childSnapshot.val());
@@ -257,8 +258,8 @@
       },
       addMarkerLocation(){
         let self=this
-        var query =  db.ref('app/locations/').orderByKey();
-        query.once("value")
+        var query =  dbQuery(ref(db, 'app/locations/'), orderByKey());
+        get(query)
         .then(function(snapshot) {
           snapshot.forEach(function(childSnapshot) {
 			     var name = (childSnapshot.val());
@@ -275,13 +276,12 @@
 		this.trackPosition()
 		this.addMarkerLocation()
 		this.popUpQuestion()
-		this.$root.$emit('QuizNotification')
     },
     updated: function () {
       this.$nextTick(function () {})
 	},
 	computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getActivePage',
                 'getActiveTitle',
                 'getGameState',
@@ -352,8 +352,7 @@
         fill: var(--catParc);
     }
     
-    #vuemap {
-        width: 100%;
+    .visiteMap {
         height:75vh;
     }
 
