@@ -71,7 +71,7 @@
               <marker-popup
                 :position="formated(center)"
                 :text="'<b>Vous êtes ici</b>'"
-                :icontest="'https://firebasestorage.googleapis.com/v0/b/patrimoine-pontault-combault.appspot.com/o/app%2Fmarkers%2Fme-on-map3.svg?alt=media&token=f9c62a32-96a5-4274-b244-f65f9f9418e2'"
+                :icontest="meIcon"
               />
               <marker-popup
                 v-for="(marker,i) in markerList" :key="i"
@@ -95,6 +95,7 @@
 
 <script>
   import { db } from '../config/db'
+  import { categoryMarker, meIcon, pocoIcon } from '../config/markers'
   import {LMap, LTileLayer, LMarker, LPolyline, LControl} from 'vue2-leaflet'
   import MarkerPopup from "./MarkerPopup";
   import { latLng } from "leaflet";
@@ -108,6 +109,7 @@
     data () {
       return {
 		markerList: [],
+        meIcon, pocoIcon,
         url: 'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
         zoom: 13,
         center: [48.801255, 2.607598],
@@ -120,9 +122,6 @@
           color: "green"
         }
       };
-    },
-    firebase: {
-      documents: db.ref()
     },
     watch:{
       newcoords:function(){
@@ -246,7 +245,7 @@
                     var name2 = (childSnapshot.val());
                     if (name.location == name2.name){
                         let catColor = "#435368";
-                        var catIcon = 'https://firebasestorage.googleapis.com/v0/b/patrimoine-pontault-combault.appspot.com/o/app%2Fmarkers%2Fmarker-poco-export.svg?alt=media&token=6a49615e-0c9f-4999-bf66-f33933cb9a3c'                      
+                        var catIcon = pocoIcon                      
                         let textContent = "<div class='popupTitle' style='color:"+catColor+";'><b>"+name2.name+"</b></div>"+"<div class='text-center'><img class='popupImage' src='"+name2.photos+"' alt='err'></div>"
                         self.markerList.push({coord: name2.gps, text: textContent, category: catIcon, name:name2.name})
                     }
@@ -263,29 +262,7 @@
         .then(function(snapshot) {
           snapshot.forEach(function(childSnapshot) {
 			     var name = (childSnapshot.val());
-           let catIcon;
-           let catColor;
-           if (name.category == "Histoire"){
-              catIcon = "https://firebasestorage.googleapis.com/v0/b/patrimoine-pontault-combault.appspot.com/o/app%2Fmarkers%2Fmarker-histoire.svg?alt=media&token=ef37c804-6ddb-4505-a3c3-c62aad80e139"
-              catColor = "#741d89"
-           }
-           if (name.category == "Culte"){
-              catIcon = 'https://firebasestorage.googleapis.com/v0/b/patrimoine-pontault-combault.appspot.com/o/app%2Fmarkers%2Fmarker-culte.svg?alt=media&token=6f1b79fd-d690-489f-abd8-4e4b964a9155'
-              catColor = "#a21414"
-
-           }
-           if (name.category == "Nature"){
-              catIcon = 'https://firebasestorage.googleapis.com/v0/b/patrimoine-pontault-combault.appspot.com/o/app%2Fmarkers%2Fmarker-nature.svg?alt=media&token=92822626-4c3b-47c8-9b3c-e1a4a9b96dcf'
-              catColor = "#539312"
-           }
-           if (name.category == "Culture"){
-              catIcon = 'https://firebasestorage.googleapis.com/v0/b/patrimoine-pontault-combault.appspot.com/o/app%2Fmarkers%2Fmarker-culture.svg?alt=media&token=6fdea4b4-2d43-4027-ae24-7ad838a171e3'
-              catColor = "#e66f13"
-           }
-           if (name.category == "Parc"){
-              catIcon = 'https://firebasestorage.googleapis.com/v0/b/patrimoine-pontault-combault.appspot.com/o/app%2Fmarkers%2Fmarker-parc.svg?alt=media&token=d6632431-5d31-4584-9071-b129b9f710b4'
-              catColor = "#d9d217"
-           }
+           const { icon: catIcon, color: catColor } = categoryMarker(name.category)
            let textContent = "<div class='popupTitle' style='color:"+catColor+";'><b>"+name.name+"</b></div>"+"<div class='text-center'><img class='popupImage' src='"+name.photos+"' alt='err'></div>"
            if(name.gps) {
            self.markerList.push({coord: name.gps, text: textContent, category: catIcon, name:name.name})
