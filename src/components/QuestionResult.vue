@@ -17,7 +17,8 @@
 </template>
 
 <script>
- import { mapActions, mapGetters } from 'vuex'
+ import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
         name: 'QuestionResult',
@@ -35,7 +36,7 @@
             this.checkAnswer();
         },
         methods: {
-            ... mapActions([
+            ...mapActions(useStore, [
                     'setActivePage',
                     'setActiveTitle',
                     'setQuestionLocation',
@@ -58,7 +59,7 @@
             }
         },
         computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getActivePage',
                 'getActiveTitle',
                 'getGameState',

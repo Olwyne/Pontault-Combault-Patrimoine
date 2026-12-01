@@ -64,12 +64,14 @@
 
 <script>
   import { db } from '../config/db'
+  import { ref, query as dbQuery, orderByKey, get } from 'firebase/database'
   import { categoryMarker, meIcon, flagIcon } from '../config/markers'
-  import {LMap, LTileLayer, LMarker, LPolyline, LControl} from 'vue2-leaflet'
-  import MarkerPopup from "./MarkerPopup";
+  import {LMap, LTileLayer, LMarker, LPolyline, LControl} from '@vue-leaflet/vue-leaflet'
+  import MarkerPopup from "./MarkerPopup.vue";
   import { latLng } from "leaflet";
-  import BaladeFooter from '../components/BaladeFooter'
-  import { mapActions, mapGetters } from 'vuex'
+  import BaladeFooter from '../components/BaladeFooter.vue'
+  import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
   export default {
     name: 'Balade',
@@ -117,7 +119,7 @@
       BaladeFooter
     },
     methods: {
-        ... mapActions([
+        ...mapActions(useStore, [
             'setActiveLocation',
             'setActivePage',
             'setActiveTitle'
@@ -156,8 +158,8 @@
         },
         addMarkerLocation() {
             let self = this
-            var query = db.ref('app/locations/').orderByKey();
-            query.once("value")
+            var query = dbQuery(ref(db, 'app/locations/'), orderByKey());
+            get(query)
                 .then(function (snapshot) {
                     snapshot.forEach(function (childSnapshot) {
                         var name = (childSnapshot.val());
@@ -175,13 +177,14 @@
         },
         addWalk() {
             let self = this
-            var query = db.ref('app/walks/').orderByKey();
-            query.once("value").then(function (snapshot) {
+            var query = dbQuery(ref(db, 'app/walks/'), orderByKey());
+            get(query).then(function (snapshot) {
                 snapshot.forEach(function (childSnapshot) {
                     var name = (childSnapshot.val());
                     self.start = name.gps[0]
                     if (name.name == self.walk.name) {
-                        self.polyline.latlngs.push(name.gps)
+                        // new array: vue-leaflet does not watch in-place mutations
+                        self.polyline.latlngs = [...self.polyline.latlngs, name.gps]
                         self.polyline.color = "#5b9bd5"
                     }
                 });
@@ -196,7 +199,7 @@
       this.starter = this.walk.gps[0]
     },
     computed:{
-        ... mapGetters([
+        ...mapState(useStore, [
             'getActivePage',
             'getActiveWalk'
         ]),
@@ -207,8 +210,7 @@
 
 
 <style>
-    .baladeMap #vuemap {
-        width: 100%;
+    .baladeMap {
         height: 55vh;
     }
 

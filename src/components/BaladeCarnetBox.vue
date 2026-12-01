@@ -21,7 +21,8 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from 'vuex'
+import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
         name:'BaladeCarnetBox',
@@ -32,7 +33,7 @@ import { mapActions, mapGetters } from 'vuex'
             }
         },
         methods: {
-            ... mapActions([
+            ...mapActions(useStore, [
                 'deleteWalkFromStore',
                 'setActivePage',
                 'setActiveWalk',
@@ -51,7 +52,7 @@ import { mapActions, mapGetters } from 'vuex'
         mounted:function(){
         },
         computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getLocalStoreWalk',
             ]),
         },

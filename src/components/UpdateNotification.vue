@@ -1,5 +1,5 @@
 <template>
-    <div id="notification" class=" notification"> 
+    <div v-show="needRefresh" id="notification" class=" notification"> 
         <span class="col ">
                 Une nouvelle version de l'application est disponible. 
         </span>
@@ -10,27 +10,32 @@
 </template>
 
 <script>
-    import { mapActions } from 'vuex'
+    import { registerSW } from 'virtual:pwa-register'
+
     export default {
         name:'Notification',
         props:['balade'],
+        data: function () {
+            return {
+                needRefresh: false,
+                updateSW: null
+            }
+        },
+        mounted: function () {
+            this.updateSW = registerSW({
+                onNeedRefresh: () => { this.needRefresh = true }
+            })
+        },
         methods:{
-            ... mapActions([
-                'setActiveTitle'
-            ]),
             reloadWindow(){
-                window.location.reload();
+                // activates the waiting service worker, then reloads the page
+                this.updateSW(true);
             }
            
         }
     }
 </script>
-
 <style>
-  #notification{
-      display: none;
-  }
-
   .notification {
   background-color: #404040;
   font-size:20px;

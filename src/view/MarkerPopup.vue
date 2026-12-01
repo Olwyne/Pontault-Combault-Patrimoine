@@ -10,8 +10,9 @@
 </template>
 
 <script>
-import { LMarker, LPopup, LIcon } from "vue2-leaflet";
-import {mapActions} from 'vuex'
+import { LMarker, LPopup, LIcon } from "@vue-leaflet/vue-leaflet";
+import { mapActions } from 'pinia'
+import { useStore } from '@/store/store'
 
 export default {
   name: "MarkerPopup",
@@ -44,7 +45,7 @@ export default {
     }
   },
   methods:{
-    ... mapActions([
+    ...mapActions(useStore, [
                 'setActivePage',
                 'setActiveTitle',
                 'setActiveLocation',

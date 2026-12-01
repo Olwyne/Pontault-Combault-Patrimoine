@@ -21,7 +21,7 @@ npm run lint
 ```
 
 ### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+See [Vite Configuration Reference](https://vite.dev/config/).
 
 ## Lancer en local (Docker)
 
@@ -46,11 +46,8 @@ Pas de tests unitaires pour l'instant : le build sert de test de fumée.
 Dependabot (`.github/dependabot.yml`) propose les mises à jour npm chaque semaine.
 
 `overrides` dans `package.json` force des versions corrigées de dépendances
-indirectes : `@grpc/grpc-js` (via `firebase` 13) et l'outillage de Vue CLI 5
-(`webpack-dev-server` 6, `workbox` 7, `postcss`, `serialize-javascript`,
-`cross-spawn`, `uuid`, `glob`). `webpack-dev-server` 6 exige **Node ≥ 22.15**.
-Les failles restantes (low/moderate) viennent toutes de Vue 2, en fin de vie :
-aucun correctif sans migration vers Vue 3.
+indirectes : `@grpc/grpc-js` (via `firebase` 13) et `glob` (via `workbox-build`,
+utilisé par `vite-plugin-pwa`). Node ≥ 22.15 requis.
 
 Avant de pousser, même vérification en local :
 

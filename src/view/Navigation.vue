@@ -61,7 +61,8 @@
 
 <script>
 
-  import { mapActions, mapGetters } from 'vuex'
+  import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
         data: function () {
@@ -70,7 +71,7 @@
             }
         },
         methods: {
-            ... mapActions([
+            ...mapActions(useStore, [
                 'setActivePage',
                 'setActiveTitle'
           ]),
@@ -79,7 +80,7 @@
              this.activePage='Accueil'
         },
          computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getActivePage'
             ])
         },
