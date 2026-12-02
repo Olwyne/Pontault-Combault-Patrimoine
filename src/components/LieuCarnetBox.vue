@@ -17,13 +17,14 @@
 </template>
 
 <script>
-import { mapActions, mapGetters } from 'vuex'
+import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
         name:'LieuCarnetBox',
         props:['lieu'],
         methods: {
-            ... mapActions([
+            ...mapActions(useStore, [
                 'deleteLocationFromStore',
                 'setActivePage',
                 'setActiveLocation',
@@ -39,7 +40,7 @@ import { mapActions, mapGetters } from 'vuex'
 
         },
         computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getLocalStoreLocation',
             ]),
         },

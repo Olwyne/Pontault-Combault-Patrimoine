@@ -2,12 +2,21 @@
         <!--<div>Cette application est disponible uniquement sur mobile et tablette.</div>
         <a href="https://www.pontault-combault-patrimoine.fr/">Retourner vers le site de l'association</a>-->
         <div>
-            <b-modal v-model="modalShow" centered hide-footer hide-header size="lg"  no-close-on-backdrop>
-                <div class="text-center">
-                    <div>L'application Découvrir Pontault-Combault est disponible uniquement sur mobile et tablette.</div>
-                    <a href="https://www.pontault-combault-patrimoine.fr/">Aller vers le site de l'association</a>
+            <template v-if="modalShow">
+                <div ref="modal" class="modal fade show d-block" tabindex="-1" role="dialog" aria-modal="true" @keydown.esc="close">
+                    <div class="modal-dialog modal-dialog-centered modal-lg">
+                        <div class="modal-content">
+                            <div class="modal-body">
+                                <div class="text-center">
+                                    <div>L'application Découvrir Pontault-Combault est disponible uniquement sur mobile et tablette.</div>
+                                    <a href="https://www.pontault-combault-patrimoine.fr/">Aller vers le site de l'association</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </b-modal>
+                <div class="modal-backdrop fade show"></div>
+            </template>
         </div>
 </template>
 
@@ -19,9 +28,6 @@ export default {
                 modalShow: false,
             }
         },
-        slots: {
-
-            },
         mounted: function(){
             this.$nextTick(() => {
                 if( navigator.userAgent.match(/Android/i)
@@ -36,8 +42,17 @@ export default {
                 }
                 else{
                     this.modalShow=true;
+                    document.body.classList.add('modal-open');
+                    this.$nextTick(() => this.$refs.modal.focus());
                 }   
             })
+        },
+        methods: {
+            // b-modal closed on Escape (backdrop click was disabled)
+            close() {
+                this.modalShow=false;
+                document.body.classList.remove('modal-open');
+            }
         }
 }
 </script>

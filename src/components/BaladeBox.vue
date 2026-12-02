@@ -23,13 +23,14 @@
 </template>
 
 <script>
-    import {  mapActions } from 'vuex'
+    import { mapActions } from 'pinia'
+import { useStore } from '@/store/store'
 
     export default {
         name:'BaladeBox',
         props:['balade'],
         methods:{
-            ... mapActions([
+            ...mapActions(useStore, [
                 'setActiveTitle'
             ]),
             updatePage: function (location,balade) {
@@ -49,7 +50,6 @@
 }
 
 .thumbnailSize {
-    width: 9em;
     height: 7em;
     padding: 0;
 }

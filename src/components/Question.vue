@@ -15,8 +15,10 @@
 </template>
 
 <script>
- import { mapActions, mapGetters } from 'vuex'
+ import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
  import { db } from '../config/db'
+ import { ref, query as dbQuery, orderByKey, get } from 'firebase/database'
 
     export default {
         name: 'Question',
@@ -45,7 +47,7 @@
           
         },
         methods: {
-            ... mapActions([
+            ...mapActions(useStore, [
                     'setActivePage',
                     'setActiveTitle',
                     'setQuestionLocation',
@@ -55,8 +57,8 @@
             ]),
             initQuestion(){
                 let self=this
-                var query =  db.ref('app/questions/').orderByKey();
-                query.once("value")
+                var query =  dbQuery(ref(db, 'app/questions/'), orderByKey());
+                get(query)
                 .then(function(snapshot) {
                     snapshot.forEach(function(childSnapshot) {
                         let result = childSnapshot.val()
@@ -68,8 +70,8 @@
                       
                     });
                 });
-                query =  db.ref('app/locations/').orderByKey();
-                query.once("value")
+                query =  dbQuery(ref(db, 'app/locations/'), orderByKey());
+                get(query)
                 .then(function(snapshot) {
                     snapshot.forEach(function(childSnapshot) {
                         if(childSnapshot.key==self.getQuestionLocation){
@@ -87,7 +89,7 @@
             }
         },
         computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getActivePage',
                 'getActiveTitle',
                 'getGameState',

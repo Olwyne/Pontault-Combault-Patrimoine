@@ -8,30 +8,31 @@
         <div class="underTopPage"></div>
         <UpdateNotification />
         <!-- <QuestionResult /> -->
-        <component class="app-content" :is="this.getActivePage" :walk="walk" :lieu="lieu"></component>
+        <component class="app-content" :is="getActivePage" :walk="walk" :lieu="lieu"></component>
         <QuizNotification class="fixed-bottom" :previousPage="getActivePage" />
     </div>
 </template>
 
 <script>
-import Navigation from './view/Navigation'
-import Accueil from './view/Accueil'
-import VisiteLibre from './view/VisiteLibre'
-import Balades from './view/Balades'
-import Carnet from './view/Carnet'
-import Lieu from './view/Lieu'
-import Balade from './view/Balade'
-import Jeu from './view/Jeu'
-import UpdateNotification from './components/UpdateNotification'
-import PopUpAccessibilite from './components/PopUpAccessibilite'
+import Navigation from './view/Navigation.vue'
+import Accueil from './view/Accueil.vue'
+import VisiteLibre from './view/VisiteLibre.vue'
+import Balades from './view/Balades.vue'
+import Carnet from './view/Carnet.vue'
+import Lieu from './view/Lieu.vue'
+import Balade from './view/Balade.vue'
+import Jeu from './view/Jeu.vue'
+import UpdateNotification from './components/UpdateNotification.vue'
+import PopUpAccessibilite from './components/PopUpAccessibilite.vue'
 
-    import { mapActions, mapGetters } from 'vuex'
+    import { mapActions, mapState } from 'pinia'
+import { useStore } from '@/store/store'
 
 
     //Pour test
-    import Question from './components/Question'
-    import QuestionResult from './components/QuestionResult'
-    import QuizNotification from './components/QuizNotification'
+    import Question from './components/Question.vue'
+    import QuestionResult from './components/QuestionResult.vue'
+    import QuizNotification from './components/QuizNotification.vue'
 
 export default {
     name: "app",
@@ -64,7 +65,7 @@ export default {
         }
     },
     methods: {
-        ... mapActions([
+        ...mapActions(useStore, [
                 'addLocationToStore',
                 'setActivePage',
                 'addWalkToStore',
@@ -73,7 +74,7 @@ export default {
         ]),
     },
     computed:{
-            ... mapGetters([
+            ...mapState(useStore, [
                 'getActivePage',
                 'getActiveTitle',
                 'getGameState',
@@ -165,6 +166,17 @@ export default {
         height: 100%;
         width: 100%;
         font-family: 'Roboto', sans-serif;
+    }
+
+    /* Bootstrap 4 link look (Bootstrap 5 underlines links and changed the blue) */
+    a {
+        color: #007bff;
+        text-decoration: none;
+    }
+
+    a:hover {
+        color: #0056b3;
+        text-decoration: underline;
     }
 
     .topPage {
