@@ -57,6 +57,7 @@ npm ci && npm run lint -- --no-fix && npm run build && npm audit --omit=dev --au
 
 ## Déploiement
 
+Hébergement : formule « Perso » d'OVH, par SFTP.
 `.github/workflows/deploy.yml` se lance à la main (onglet Actions, « Deploy »)
 ou en poussant un tag `v*` :
 
@@ -64,12 +65,12 @@ ou en poussant un tag `v*` :
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
-Il relance toute la CI puis récupère `dist/` dans un job rattaché à
-l'environnement GitHub `production` (relecteurs obligatoires configurables dans
-Settings > Environments).
+Il relance toute la CI, puis envoie `dist/` par SFTP (`index.html` et
+`service-worker.js` en dernier). Rien n'est supprimé sur le serveur.
 
-**L'hébergeur n'est pas encore choisi** : le job s'arrête sur un avertissement
-et `dist/` reste téléchargeable dans l'artefact du run. Pour brancher la
-publication, décommenter dans `deploy.yml` l'exemple qui correspond
-(Firebase Hosting ou rsync par SSH) et ajouter les secrets qu'il demande
-dans Settings > Secrets and variables > Actions.
+À créer dans Settings > Secrets and variables > Actions : secrets `SFTP_HOST`,
+`SFTP_USER`, `SFTP_PASSWORD`, variable `SFTP_REMOTE_DIR`. L'application doit
+être à la **racine** de son propre sous-domaine (le manifest a
+`start_url: "/"`) : `SFTP_REMOTE_DIR` est le dossier racine de ce sous-domaine
+chez OVH. Détail des secrets et de la sauvegarde dans le README du dépôt
+`Backoffice-Pontault-Combault-Patrimoine`.
