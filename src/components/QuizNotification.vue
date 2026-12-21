@@ -1,7 +1,7 @@
 <template>
     <div class="QuizNotification" v-show="activeNotification">
         <div class="NotifText d-flex justify-content-center">
-            <img class="NotifPoco" src="../img/poco-head2.png" /><p>Quiz de Poco à proximité</p>
+            <img class="NotifPoco" src="../img/poco-head2.png" alt="" /><p>Quiz de Poco à proximité</p>
            
         </div>
            <div class="NotifText d-flex justify-content-center">

@@ -1,27 +1,27 @@
 <template>
-    <div class="navigation">
+    <nav class="navigation" aria-label="Navigation principale">
         <ul class="nav nav-fill">
             <li class="nav-item">
-                <a class="nav-link" @click="setActivePage('Accueil'),activePage='Accueil',setActiveTitle('Accueil')">
-                    <svg class="icon-nav" version="1.1" x="0px" y="0px" viewBox="0 0 24 24" style="enable-background:new 0 0 24 24;" xml:space="preserve">
+                <button type="button" class="nav-link" aria-label="Accueil" :aria-current="activePage==='Accueil' ? 'page' : null" @click="setActivePage('Accueil'),activePage='Accueil',setActiveTitle('Accueil')">
+                    <svg aria-hidden="true" class="icon-nav" version="1.1" x="0px" y="0px" viewBox="0 0 24 24" style="enable-background:new 0 0 24 24;" xml:space="preserve">
                     <path :class="activePage==='Accueil'?'colorNavActive':'colorNavDefault'" d="M9.6,23.8v-6.3h4.7v6.3h5.9V12.7h3.5L12,0.3L0.2,12.7h3.5v11.1H9.6z" />
 
                     </svg>
-                </a>
+                </button>
             </li>
             <li class="nav-item">
-                <a class="nav-link" @click="setActivePage('VisiteLibre'),activePage='VisiteLibre',setActiveTitle('Visite Libre')">
-                    <svg version="1.1" class="icon-nav" x="0px" y="0px"
+                <button type="button" class="nav-link" aria-label="Visite libre" :aria-current="activePage==='VisiteLibre' ? 'page' : null" @click="setActivePage('VisiteLibre'),activePage='VisiteLibre',setActiveTitle('Visite Libre')">
+                    <svg aria-hidden="true" version="1.1" class="icon-nav" x="0px" y="0px"
                          viewBox="0 0 24 24" style="enable-background:new 0 0 24 24;" xml:space="preserve">
                     <path :class="activePage==='VisiteLibre'?'colorNavActive':'colorNavDefault'" d="M12,0.2c-4.6,0-8.3,3.7-8.3,8.3c0,6.2,8.3,15.3,8.3,15.3s8.3-9.1,8.3-15.3C20.3,3.9,16.6,0.2,12,0.2z M12,11.4
 	                        c-1.6,0-2.9-1.3-2.9-2.9s1.3-2.9,2.9-2.9s2.9,1.3,2.9,2.9S13.6,11.4,12,11.4z" />
 
                     </svg>
-                </a>
+                </button>
             </li>
             <li class="nav-item">
-                <a class="nav-link" @click="setActivePage('Balades'),activePage='Balades',setActiveTitle('Balades')">
-                    <svg class="icon-nav" version="1.1" x="0px" y="0px" viewBox="0 0 463.5 463.5" style="enable-background:new 0 0 463.5 463.5;" xml:space="preserve">
+                <button type="button" class="nav-link" aria-label="Balades" :aria-current="activePage==='Balades' ? 'page' : null" @click="setActivePage('Balades'),activePage='Balades',setActiveTitle('Balades')">
+                    <svg aria-hidden="true" class="icon-nav" version="1.1" x="0px" y="0px" viewBox="0 0 463.5 463.5" style="enable-background:new 0 0 463.5 463.5;" xml:space="preserve">
                     <g>
                     <path :class="activePage==='Balades'?'colorNavActive':'colorNavDefault'" d="M246.4,78.5c21.7,0,39.3-17.6,39.3-39.3c0-21.7-17.6-39.2-39.3-39.2c-21.7,0-39.2,17.6-39.2,39.2
 		C207.2,60.9,224.8,78.5,246.4,78.5z" />
@@ -34,11 +34,11 @@
 		l1.3,232.3c0,4.5,3.6,8.1,8.1,8.1c4.5,0,8.1-3.6,8.1-8.1l-1.3-234C381.6,218.2,386.6,211.1,386.6,202.9z" />
             </g>
             </svg>
-            </a>
+            </button>
             </li>
             <li class="nav-item">
-                <a class="nav-link" @click="setActivePage('Carnet'),activePage='Carnet',setActiveTitle('Carnet')">
-                    <svg version="1.1" class="icon-nav" x="0px" y="0px"
+                <button type="button" class="nav-link" aria-label="Carnet" :aria-current="activePage==='Carnet' ? 'page' : null" @click="setActivePage('Carnet'),activePage='Carnet',setActiveTitle('Carnet')">
+                    <svg aria-hidden="true" version="1.1" class="icon-nav" x="0px" y="0px"
                          viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
                     <g>
                     <path :class="activePage==='Carnet'?'colorNavActive':'colorNavDefault'" d="M150,240.1H392V90H150V240.1z M180.1,120h181.9v30H180.1V120z M180.1,180.1h181.9v30H180.1V180.1z" />
@@ -48,15 +48,15 @@
 
             </g>
             </svg>
-            </a>
+            </button>
             </li>
             <li class="nav-item">
-                <a class="nav-link" @click="setActivePage('Jeu'),activePage='Jeu',setActiveTitle('Jeu')">
-                   <img class="icon-nav" src="../img/poco-head2.png" />
-                </a>
+                <button type="button" class="nav-link" aria-label="Jeu" :aria-current="activePage==='Jeu' ? 'page' : null" @click="setActivePage('Jeu'),activePage='Jeu',setActiveTitle('Jeu')">
+                   <img class="icon-nav" src="../img/poco-head2.png" alt="" />
+                </button>
             </li>
         </ul>
-    </div>
+    </nav>
 </template>
 
 <script>
@@ -102,6 +102,7 @@ import { useStore } from '@/store/store'
 
     .topPage .nav-link {
         height:100%;
+        width:100%;
         padding: 0.5em 0;
     }
 

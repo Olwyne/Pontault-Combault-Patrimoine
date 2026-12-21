@@ -1,5 +1,8 @@
 <template>
     <div>
+        <p v-if="geoError" class="alert alert-warning m-2" role="alert">{{ geoError }}</p>
+        <p v-if="loadError" class="alert alert-danger m-2" role="alert">Les lieux n'ont pas pu être chargés. Vérifiez votre connexion.</p>
+        <p v-else-if="loading" class="m-2 text-center" role="status">Chargement de la carte…</p>
         <div class="categoriesBar">
             <ul class="nav nav-fill">
               <li class="nav-item">
@@ -72,6 +75,7 @@
                 :position="formated(center)"
                 :text="'<b>Vous êtes ici</b>'"
                 :icontest="meIcon"
+                :icon-anchor="[12, 12]"
               />
               <marker-popup
                 v-for="(marker,i) in markerList" :key="i"
@@ -82,9 +86,9 @@
               ></marker-popup>
 
               <l-control>
-                  <div @click="increaseCenter(); updateDragMode(false)" class="localisationButton">
-                      <img src="../img/target-me.svg" />
-                  </div>
+                  <button type="button" @click="increaseCenter(); updateDragMode(false)" class="localisationButton" aria-label="Me localiser">
+                      <img src="../img/target-me.svg" alt="" />
+                  </button>
               </l-control>
 
             </l-map>
@@ -117,6 +121,9 @@ import { useStore } from '@/store/store'
         center: [48.801255, 2.607598],
         bounds: null, 
         watchId : null,
+        geoError: "",
+        loading: true,
+        loadError: false,
         attribution:
         '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors',
         polyline: {
@@ -170,10 +177,11 @@ import { useStore } from '@/store/store'
 		        })
         } 
         else {
-          alert(`Browser doesn't support Geolocation`)
+          this.geoError = "La géolocalisation n'est pas disponible sur cet appareil."
         }
       },
       successPosition: function(position) {
+    		this.geoError = ""
     		this.center = [position.coords.latitude, position.coords.longitude]
     		this.checkPopUp(position)
     	},
@@ -216,7 +224,9 @@ import { useStore } from '@/store/store'
         });
   		},
       failurePosition: function(err) {
-        console.log("failure position")
+        this.geoError = err.code === 1
+          ? "La localisation est refusée : autorisez-la dans les réglages du navigateur pour suivre votre position."
+          : "Votre position est introuvable pour le moment."
       },
       measure(lat1, lon1, lat2, lon2){ 
           var R = 6378.137;
@@ -258,18 +268,22 @@ import { useStore } from '@/store/store'
       },
       addMarkerLocation(){
         let self=this
+        self.loading=true
+        self.loadError=false
         var query =  dbQuery(ref(db, 'app/locations/'), orderByKey());
         get(query)
         .then(function(snapshot) {
           snapshot.forEach(function(childSnapshot) {
 			     var name = (childSnapshot.val());
            const { icon: catIcon, color: catColor } = categoryMarker(name.category)
-           let textContent = "<div class='popupTitle' style='color:"+catColor+";'><b>"+name.name+"</b></div>"+"<div class='text-center'><img class='popupImage' src='"+name.photos+"' alt='err'></div>"
+           let textContent = "<div class='popupTitle' style='color:"+catColor+";'><b>"+name.name+"</b></div>"+"<div class='text-center'><img class='popupImage' src='"+name.photos+"' alt='' width='300' height='200'></div>"
            if(name.gps) {
            self.markerList.push({coord: name.gps, text: textContent, category: catIcon, name:name.name})
            }
           });
-        });
+        })
+        .catch(function() { self.loadError=true })
+        .finally(function() { self.loading=false });
       },
     },
     mounted() {
@@ -396,6 +410,7 @@ import { useStore } from '@/store/store'
     }
     
     .popupImage {
+        height: auto;
         max-width:100%;
         max-height: 10em;
     }

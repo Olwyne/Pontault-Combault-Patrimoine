@@ -3,7 +3,7 @@
         <div class="placeContainer">
             <div class="placeTitle">{{ location.name }}</div>
             <div class="text-center">
-                <img class="placeImage" v-bind:src="location.photos" />
+                <img class="placeImage" v-bind:src="location.photos" alt="" width="300" height="200" />
             </div>
             <div class="placeBody">
                 <div class="placeAddress">{{  location.address }}</div>
@@ -92,6 +92,7 @@ import { useStore } from '@/store/store'
 }
 
 .placeImage {
+    height: auto;
     text-align: center;
     max-height: 17em;
     max-width: 100%;

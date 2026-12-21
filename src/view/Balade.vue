@@ -1,5 +1,8 @@
 <template>
     <div>
+        <p v-if="geoError" class="alert alert-warning m-2" role="alert">{{ geoError }}</p>
+        <p v-if="loadError" class="alert alert-danger m-2" role="alert">Les lieux n'ont pas pu être chargés. Vérifiez votre connexion.</p>
+        <p v-else-if="loading" class="m-2 text-center" role="status">Chargement de la carte…</p>
         <div class="marginFooter">
             <div class="baladeMap">
                 <l-map id="vuemap" :zoom="zoom" :center="center" @drag="updateDragMode(true)">
@@ -8,12 +11,14 @@
                                 :color="polyline.color" />
                     <marker-popup :position="formated(center)"
                                   :text="'<b>Vous êtes ici</b>'"
-                                  :icontest="meIcon" />
+                                  :icontest="meIcon"
+                                  :icon-anchor="[12, 12]" />
 
 
                     <marker-popup :position="formated(starter)"
                                   :text="'<b>Début de la balade</b>'"
-                                  :icontest="flagIcon" />
+                                  :icontest="flagIcon"
+                                  :icon-anchor="[7, 31]" />
 
 
                     <marker-popup v-for="(marker,i) in markerList" :key="i"
@@ -23,9 +28,9 @@
                                   :location="marker.name"/>
 
                     <l-control>
-                  <div @click="increaseCenter(); updateDragMode(false)" class="localisationButton">
-                      <img src="../img/target-me.svg" />
-                  </div>
+                  <button type="button" @click="increaseCenter(); updateDragMode(false)" class="localisationButton" aria-label="Me localiser">
+                      <img src="../img/target-me.svg" alt="" />
+                  </button>
               </l-control>
                 </l-map>
             </div>
@@ -34,20 +39,20 @@
                 <div class="underPlaceTitle">
                     <div class="d-flex justify-content-between">
                         <div class="baladeDistance d-flex justify-content-center">
-                            <div class="align-self-end"><img src="../img/distance-blue.svg" /></div>
+                            <div class="align-self-end"><img src="../img/distance-blue.svg" alt="" /></div>
                             <div class="align-self-end km">{{ walk.distance }}</div>
                         </div>
                         <div class="baladeDetails d-flex justify-content-center"><div class="align-self-end det">Détails</div></div>
                         <div class="baladeDuration d-flex justify-content-center">
-                            <div class="align-self-end"><img src="../img/chronometer-blue.svg" /></div>
+                            <div class="align-self-end"><img src="../img/chronometer-blue.svg" alt="" /></div>
                             <div class="align-self-end duration">{{ walk.duration }}</div>
                         </div>
                     </div>
-                    <div class="text-center"><img class="downArrow" src="../img/down-arrow.svg" /></div>
+                    <div class="text-center"><img class="downArrow" src="../img/down-arrow.svg" alt="" /></div>
                 </div>
             </div>
             <div class="text-center">
-                <img class="placeImage" v-bind:src="walk.photos" />
+                <img class="placeImage" v-bind:src="walk.photos" alt="" width="300" height="200" />
             </div>
             <div class="lieuxList">
                 <div>Sur le parcours :</div>
@@ -86,6 +91,9 @@ import { useStore } from '@/store/store'
         starter: [],
         bounds: null,
         watchId : null, 
+        geoError: "",
+        loading: true,
+        loadError: false,
         attribution:
         '&copy; <a href="http://osm.org/copyright">OpenStreetMap</a> contributors',
         polyline: {
@@ -147,24 +155,29 @@ import { useStore } from '@/store/store'
                   })
             } 
             else {
-              alert(`Browser doesn't support Geolocation`)
+              this.geoError = "La géolocalisation n'est pas disponible sur cet appareil."
             }
         },
         successPosition: function (position) {
+            this.geoError = ""
             this.center = [position.coords.latitude, position.coords.longitude]
         },
         failurePosition: function (err) {
-            console.log("failure position")
+            this.geoError = err.code === 1
+                ? "La localisation est refusée : autorisez-la dans les réglages du navigateur pour suivre votre position."
+                : "Votre position est introuvable pour le moment."
         },
         addMarkerLocation() {
             let self = this
+            self.loading = true
+            self.loadError = false
             var query = dbQuery(ref(db, 'app/locations/'), orderByKey());
             get(query)
                 .then(function (snapshot) {
                     snapshot.forEach(function (childSnapshot) {
                         var name = (childSnapshot.val());
                         const { icon: catIcon, color: catColor } = categoryMarker(name.category)
-            let textContent = "<div class='popupTitle' style='color:"+catColor+";'><b>"+name.name+"</b></div>"+"<div class='text-center'><img class='popupImage' src='"+name.photos+"' alt='err'></div>"
+            let textContent = "<div class='popupTitle' style='color:"+catColor+";'><b>"+name.name+"</b></div>"+"<div class='text-center'><img class='popupImage' src='"+name.photos+"' alt='' width='300' height='200'></div>"
                         if (name.gps) {
                             for (var i = 0; i < self.walk.locations.length; i++) {
                                 if (name.name == self.walk.locations[i]) {
@@ -173,7 +186,9 @@ import { useStore } from '@/store/store'
                             }
                         }
                     });
-                });
+                })
+                .catch(function () { self.loadError = true })
+                .finally(function () { self.loading = false });
         },
         addWalk() {
             let self = this

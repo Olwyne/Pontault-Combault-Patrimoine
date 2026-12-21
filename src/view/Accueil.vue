@@ -1,10 +1,12 @@
 <template>
     <div>
-        <div class="homeTitle">Découvrir<br />Pontault-Combault</div>
-        <img class="homeImage" src="../img/home-image.jpg" />
+        <div class="homeHero">
+            <div class="homeTitle">Découvrir<br />Pontault-Combault</div>
+            <img class="homeImage" src="../img/home-image.jpg" alt="" width="796" height="448" />
+        </div>
         <div class="homeBody">
             <div class="d-flex">
-                <img class="float-start logoAsso" src="../img/logo-asso.svg" />
+                <img class="float-start logoAsso" src="../img/logo-asso.svg" alt="Association pour la protection du patrimoine de Pontault-Combault" />
                 <div class="caseLine">Partez à la découverte du patrimoine historique et naturel de Pontault-Combault !</div>
             </div>
             <div class="homeText">
@@ -24,7 +26,19 @@
 </script>
 
 <style>
+    .homeHero {
+        position: relative;
+    }
+
+    .homeHero::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 40% 0;
+        background: linear-gradient(rgba(0,0,0,0.55), transparent);
+    }
+
     .homeTitle {
+        z-index: 1;
         color: white;
         text-shadow: 1px 1px 9px rgba(0,0,0, 0.8);
         position: absolute;
@@ -38,7 +52,9 @@
     }
 
     .homeImage {
+        display: block;
         width: 100%;
+        height: auto;
     }
 
     .homeBody {
