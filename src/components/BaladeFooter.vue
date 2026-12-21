@@ -1,17 +1,17 @@
 <template>
     <div class="placeFooter fixed-bottom nav nav-fill">
-        <div @click="setActivePage(getPreviousWalk),setActiveTitle(getPreviousWalk)" class="nav-item">
-            <img src="../img/back-white.svg" />
-            <div class="footerText">Retour</div>
-        </div>
-        <div class="nav-item" @click="openMap">
-            <img src="../img/route-white.svg" />
-            <div class="footerText">Aller au depart</div>
-        </div>
-        <div class="nav-item" @click="storeWalk">
-            <img v-bind:src="heart" />
-            <div class="footerText">Sauvegarder</div>
-        </div>
+        <button type="button" @click="setActivePage(getPreviousWalk),setActiveTitle(getPreviousWalk)" class="nav-item">
+            <img src="../img/back-white.svg" alt="" />
+            <span class="footerText">Retour</span>
+        </button>
+        <button type="button" class="nav-item" @click="openMap">
+            <img src="../img/route-white.svg" alt="" />
+            <span class="footerText">Aller au départ</span>
+        </button>
+        <button type="button" class="nav-item" @click="storeWalk">
+            <img v-bind:src="heart" alt="" />
+            <span class="footerText">Sauvegarder</span>
+        </button>
     </div>
 </template>
 

@@ -2,7 +2,7 @@
     <div>
         <div class="gameTitle">Découvre Pontault-Combault <br />avec Poco</div>
         <div class="text-center">
-            <img class="gameImage" src="../img/poco-jeu.png" />
+            <img class="gameImage" src="../img/poco-jeu.png" alt="" />
             </div>
         <div class="gameBody">
             <div>

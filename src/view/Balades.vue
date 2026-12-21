@@ -1,5 +1,8 @@
 <template>
     <div>
+        <p v-if="error" class="m-3 text-center" role="alert">Les balades n'ont pas pu être chargées. Vérifiez votre connexion.
+            <button type="button" class="btn btn-link" @click="readWalks">Réessayer</button></p>
+        <p v-else-if="loading" class="m-3 text-center" role="status">Chargement des balades…</p>
         <BaladeBox @click="setActivePage('Balade'), setActiveWalk(balade),setPreviousLocation(balade), setPreviousWalk('Balades'),setPreviousPage('Balade'),setActiveTitle('Balade')"  v-for="balade in balades" :balade="balade" :key="balade.name"/>
     </div>
 </template>
@@ -19,6 +22,8 @@ import { useStore } from '@/store/store'
         data: function () {
             return {
                 balades: [],
+                loading: true,
+                error: false,
                 activePage: 'Balades'
             }
         },
@@ -36,13 +41,18 @@ import { useStore } from '@/store/store'
           ]),
             readWalks(){
                 let self=this
+                self.loading=true
+                self.error=false
+                self.balades=[]
                 var query =  dbQuery(ref(db, 'app/walks/'), orderByKey());
                 get(query)
                 .then(function(snapshot) {
                     snapshot.forEach(function(childSnapshot) {
-                        self.balades.push(childSnapshot.val());  
+                        self.balades.push(childSnapshot.val());
                     });
-                });
+                })
+                .catch(function() { self.error=true })
+                .finally(function() { self.loading=false });
             },
 
         }

@@ -4,8 +4,8 @@
     :title="title"
     :draggable="false"
   >
-    <l-icon :icon-url="icontest"  />
-    <l-popup ><div @click="setActivePage('Lieu', location); setActiveLocation(location),setActiveTitle('Lieu'),setPreviousPage('VisiteLibre')" v-html="text"></div></l-popup>
+    <l-icon :icon-url="icontest" :icon-anchor="iconAnchor" :popup-anchor="[0, -iconAnchor[1]]" />
+    <l-popup ><div role="button" tabindex="0" @keydown.enter.self="$event.target.click()" @click="setActivePage('Lieu', location); setActiveLocation(location),setActiveTitle('Lieu'),setPreviousPage('VisiteLibre')" v-html="text"></div></l-popup>
   </l-marker>
 </template>
 
@@ -38,6 +38,10 @@ export default {
       type: String,
       default: ""
       
+    },
+    iconAnchor: {
+      type: Array,
+      default: () => [18, 36]
     },
     location:{
       type:String,

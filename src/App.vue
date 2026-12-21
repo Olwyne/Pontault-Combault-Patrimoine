@@ -1,14 +1,14 @@
 <template>
     <div id="appContainer">
         <PopUpAccessibilite />
-        <div class="topPage fixed-top">
-            <div class="pageTitle d-flex justify-content-center"><div class="centerPageTitle">{{ getActiveTitle }}</div></div>
+        <header class="topPage fixed-top">
+            <div class="pageTitle d-flex justify-content-center"><h1 class="centerPageTitle">{{ getActiveTitle }}</h1></div>
             <Navigation />
-        </div>
+        </header>
         <div class="underTopPage"></div>
         <UpdateNotification />
         <!-- <QuestionResult /> -->
-        <component class="app-content" :is="getActivePage" :walk="walk" :lieu="lieu"></component>
+        <main><component class="app-content" :is="getActivePage" :walk="walk" :lieu="lieu"></component></main>
         <QuizNotification class="fixed-bottom" :previousPage="getActivePage" />
     </div>
 </template>
@@ -127,7 +127,7 @@ export default {
                 } else if (elem.msRequestFullscreen) { /* IE/Edge */
                     elem.msRequestFullscreen();
                 }
-                screen.orientation.lock("portrait");
+                screen.orientation.lock("portrait").catch(() => {});
             }
 
         });
@@ -198,6 +198,8 @@ export default {
 
     .centerPageTitle {
         margin: 0;
+        font-size: inherit;
+        font-weight: inherit;
         position: absolute;
         top: 50%;
         -ms-transform: translateY(-50%);

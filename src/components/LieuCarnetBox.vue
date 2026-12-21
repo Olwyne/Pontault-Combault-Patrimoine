@@ -1,7 +1,7 @@
 <template>
-    <div @click="setActivePage('Lieu'), setActiveLocation(lieu.name),setActiveTitle('Lieu'),setPreviousPage('Carnet')" class="baladeBox row">
+    <div role="button" tabindex="0" @keydown.enter.self="$event.target.click()" @click="setActivePage('Lieu'), setActiveLocation(lieu.name),setActiveTitle('Lieu'),setPreviousPage('Carnet')" class="baladeBox row">
         <div class="thumbnailSize col-5">
-            <img class="baladeThumbnail" v-bind:src="lieu.photos" />
+            <img class="baladeThumbnail" v-bind:src="lieu.photos" alt="" width="300" height="200" />
         </div>
         <div class="baladeInfo col-7 d-flex flex-column justify-content-between">
             <div class="baladeTitle">{{lieu.name}}</div>
@@ -10,7 +10,7 @@
                 </div>
                 <div class="baladeDuration d-flex">
                 </div>
-                <div @click.stop="removeLocationCarnet()" class="delete"><img src="../img/garbage-blue.svg" /></div>
+                <button type="button" @click.stop="removeLocationCarnet()" class="delete" aria-label="Supprimer le lieu du carnet"><img src="../img/garbage-blue.svg" alt="" /></button>
             </div>
         </div>
     </div>

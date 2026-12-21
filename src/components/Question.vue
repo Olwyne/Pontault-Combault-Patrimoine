@@ -1,15 +1,20 @@
 <template>
     <div>
+        <p v-if="error" class="questionStatus" role="alert">
+            La question n'a pas pu être chargée. Vérifiez votre connexion.
+            <button type="button" class="btn btn-link" @click="initQuestion">Réessayer</button>
+        </p>
+        <p v-else-if="!question.name" class="questionStatus" role="status">Chargement de la question…</p>
         <div class="questionTitle">{{question.name}}</div>
-        <div class="text-center"><img class="questionImage" v-bind:src="question.photo" /></div>
-        <div class="answers" id="answers">
-            <div class="anAnswer"  @click="activePage='QuestionResult', setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.goodAnswer)">{{question.goodAnswer}}</div>
-            <div class="anAnswer"  @click="activePage='QuestionResult',setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.wrongAnswer1)" >{{question.wrongAnswer1}}</div>
-            <div class="anAnswer"  @click="activePage='QuestionResult',setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.wrongAnswer2)" >{{question.wrongAnswer2}}</div>
-            <div class="anAnswer" @click="activePage='QuestionResult',setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.wrongAnswer3)">{{question.wrongAnswer3}}</div>
+        <div class="text-center"><img class="questionImage" v-bind:src="question.photo" alt="Photo du lieu à reconnaître" /></div>
+        <div class="answers" id="answers" v-show="question.name">
+            <button type="button" class="anAnswer" @click="activePage='QuestionResult', setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.goodAnswer)">{{question.goodAnswer}}</button>
+            <button type="button" class="anAnswer" @click="activePage='QuestionResult', setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.wrongAnswer1)">{{question.wrongAnswer1}}</button>
+            <button type="button" class="anAnswer" @click="activePage='QuestionResult', setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.wrongAnswer2)">{{question.wrongAnswer2}}</button>
+            <button type="button" class="anAnswer" @click="activePage='QuestionResult', setActivePage('QuestionResult'), setActiveTitle('Réponse'), setAnswer(question.wrongAnswer3)">{{question.wrongAnswer3}}</button>
         </div>
         <div class="d-flex justify-content-center">
-        <div @click="setActivePage('VisiteLibre'), setActiveTitle('Visite Libre')"  class="backIcon"><img src="../img/back-blue.svg" /> Retour à la visite </div>
+        <button type="button" @click="setActivePage('VisiteLibre'), setActiveTitle('Visite Libre')" class="backIcon btn btn-link"><img src="../img/back-blue.svg" alt="" /> Retour à la visite </button>
         </div>
     </div>
 </template>
@@ -28,6 +33,7 @@ import { useStore } from '@/store/store'
         data: function () {
             return {
                 location:null,
+                error:false,
                 questions:[],
                 question:{}
             }
@@ -57,6 +63,7 @@ import { useStore } from '@/store/store'
             ]),
             initQuestion(){
                 let self=this
+                self.error=false
                 var query =  dbQuery(ref(db, 'app/questions/'), orderByKey());
                 get(query)
                 .then(function(snapshot) {
@@ -69,7 +76,7 @@ import { useStore } from '@/store/store'
                         }
                       
                     });
-                });
+                }).catch(() => { self.error=true });
                 query =  dbQuery(ref(db, 'app/locations/'), orderByKey());
                 get(query)
                 .then(function(snapshot) {
@@ -80,7 +87,7 @@ import { useStore } from '@/store/store'
                         }
                     
                     });
-                });
+                }).catch(() => { self.error=true });
                 
             },
             getQuestion(){
@@ -119,7 +126,16 @@ import { useStore } from '@/store/store'
         max-height:30vh;
     }
 
+    .questionStatus {
+        text-align: center;
+        margin: 1em;
+        color: var(--darkbluePC);
+    }
+
     .anAnswer {
+        display: block;
+        width: 100%;
+        border: 0;
         background-color: var(--bluePC);
         padding: 0.5em;
         margin-bottom: 1em;

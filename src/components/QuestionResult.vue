@@ -9,8 +9,8 @@
         </div>
         <div class="d-flex justify-content-center">
             <div>
-                <div v-if="getQuestions.length>0" @click="setActivePage('Question'), setActiveTitle('Question')" class="backIcon"><img src="../img/next-blue.svg" /> Question suivante</div>
-                <div @click="setActivePage('VisiteLibre'), setActiveTitle('VisiteLibre')" class="backIcon"><img src="../img/back-blue.svg" /> Retour à la visite </div>
+                <button type="button" v-if="getQuestions.length>0" @click="setActivePage('Question'), setActiveTitle('Question')" class="backIcon btn btn-link"><img src="../img/next-blue.svg" alt="" /> Question suivante</button>
+                <button type="button" @click="setActivePage('VisiteLibre'), setActiveTitle('VisiteLibre')" class="backIcon btn btn-link"><img src="../img/back-blue.svg" alt="" /> Retour à la visite </button>
             </div>
         </div>
     </div>

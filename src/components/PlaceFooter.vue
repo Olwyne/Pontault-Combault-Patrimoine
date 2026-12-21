@@ -1,17 +1,17 @@
 <template>
     <div class="placeFooter fixed-bottom nav nav-fill">
-        <div @click="setActivePage(getPreviousPage), setActiveLocation(getPreviousLocation), setActiveTitle(getPreviousPage)" class="nav-item">
-            <img src="../img/back-white.svg" />
-            <div  class="footerText">Retour</div>
-        </div>
-        <div class="nav-item" @click="openMap">
-            <img src="../img/route-white.svg" />
-            <div class="footerText">M'y rendre</div>
-        </div>
-        <div class="nav-item" @click="storeLocation">
-            <img v-bind:src="heart" />
-            <div class="footerText">Sauvegarder</div>
-        </div>
+        <button type="button" @click="setActivePage(getPreviousPage), setActiveLocation(getPreviousLocation), setActiveTitle(getPreviousPage)" class="nav-item">
+            <img src="../img/back-white.svg" alt="" />
+            <span class="footerText">Retour</span>
+        </button>
+        <button type="button" class="nav-item" @click="openMap">
+            <img src="../img/route-white.svg" alt="" />
+            <span class="footerText">M'y rendre</span>
+        </button>
+        <button type="button" class="nav-item" @click="storeLocation">
+            <img v-bind:src="heart" alt="" />
+            <span class="footerText">Sauvegarder</span>
+        </button>
     </div>
 </template>
 
@@ -87,7 +87,9 @@ import { useStore } from '@/store/store'
         }
 
         .placeFooter .nav-item {
-            display: block;
+            background: none;
+            border: 0;
+            color: inherit;
             padding: .5rem 0rem;
             height: 100%;
             display: flex;
